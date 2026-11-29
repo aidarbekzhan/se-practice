@@ -1,0 +1,78 @@
+# week-11/submission.yml — your declaration for this lab.
+#
+# Facts only. Every explanation goes in lab-report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+week: "11"
+
+student:
+  name: Aidar Bekzhan
+  student_id: 25B031167
+  github: aidarbekzhan
+
+assistant:
+  tool: Antigravity
+  model: Gemini 4 Hydrogen
+  environment: other
+
+reviewer:
+  tool: Antigravity (research subagent)
+  model: not displayed
+  same_model_as_builder: no
+
+project:
+  starting_point: week-10
+  baseline_commit: 47b1d1c
+  language: js
+  vitest: 4.1.12
+
+feature:
+  adapter: mock
+  timeout_ms: 2500
+  prompt_chosen: C
+
+counts:
+  tests_baseline: 20
+  tests_final: 32
+  cases_run: 9
+  findings_verified: 5
+  findings_confirmed: 4
+
+decision:
+  fixed: [V1, V2]
+  demo_ready: yes
+
+checker:
+  # Numbers from YOUR last run of: python tests/check_feature.py
+  # They must add up to the number of checks it runs (27).
+  # Report them as they came out.
+  # A FAIL you report and explain in lab-report.md costs you nothing extra. A hidden one costs the criterion.
+  pass: 27
+  fail: 0
+  error: 0
+  commit: 2ec0a09
+  known_fails: []
+
+review_findings:
+  # Three or more. One line each, and each one names what it is about: a finding ID (V1...),
+  # a test case (E1-E9), a criterion (F1-F5, AC1-AC6), a reason code, or a file.
+  # Worthless:        "The reviewer found some issues that were not real"
+  # Worth everything: "V3: the reviewer said roomLabel allows prompt injection; App.tsx takes it from a fixed list - unsupported"
+  - "V1: validateOutput in explain.js allowed 'can be booked' and mixed clauses to bypass F2; fixed and regression-tested"
+  - "V2: ANY_TIME_RE in explain.js missed suffixed 09:00am and 12-hour 2 pm fabricated times; fixed and regression-tested"
+  - "V3: App.jsx renders 'Generated explanation (mock)' above validation errors when time inputs are cleared - confirmed"
+  - "V4: App.jsx time and blocked onChange handlers clear explanationState while leaving stale decision card - confirmed"
+
+honesty:
+  changes_reviewed_by_me: yes
+  no_key_in_browser: yes
+  review_was_read_only: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
