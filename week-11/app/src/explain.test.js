@@ -219,4 +219,54 @@ describe('Explain availability feature suite (E1-E9)', () => {
     expect(res.usedFallback).toBe(true);
     expect(res.explanation).toBe(buildFallbackExplanation(input));
   });
+
+  test('V1 F2: contradictory phrasing with "can be booked" or mixed clause falls back safely', async () => {
+    const input = {
+      roomLabel: 'Room 101 (Seminar Room)',
+      start: '10:30',
+      end: '11:30',
+      isAvailable: false,
+      reasonCode: 'overlap',
+    };
+
+    const canBookAdapter = async () => ({
+      explanation: 'Room 101 (Seminar Room) can be booked from 10:30 to 11:30.',
+    });
+    const mixedClauseAdapter = async () => ({
+      explanation: 'Unavailable earlier; Room 101 (Seminar Room) is available from 10:30 to 11:30.',
+    });
+
+    const res1 = await explainAvailability(input, canBookAdapter);
+    const res2 = await explainAvailability(input, mixedClauseAdapter);
+
+    expect(res1.usedFallback).toBe(true);
+    expect(res1.explanation).toBe(buildFallbackExplanation(input));
+    expect(res2.usedFallback).toBe(true);
+    expect(res2.explanation).toBe(buildFallbackExplanation(input));
+  });
+
+  test('V2 F2: fabricated suffixed or 12-hour times (09:00am, 2 pm) trigger deterministic fallback', async () => {
+    const input = {
+      roomLabel: 'Room 101 (Seminar Room)',
+      start: '10:30',
+      end: '11:30',
+      isAvailable: false,
+      reasonCode: 'overlap',
+    };
+
+    const suffixedTimeAdapter = async () => ({
+      explanation: 'Room 101 (Seminar Room) is unavailable from 10:30 to 11:30 due to a meeting at 09:00am.',
+    });
+    const amPmHourAdapter = async () => ({
+      explanation: 'Room 101 (Seminar Room) is unavailable from 10:30 to 11:30 because someone booked 2 pm.',
+    });
+
+    const res1 = await explainAvailability(input, suffixedTimeAdapter);
+    const res2 = await explainAvailability(input, amPmHourAdapter);
+
+    expect(res1.usedFallback).toBe(true);
+    expect(res1.explanation).toBe(buildFallbackExplanation(input));
+    expect(res2.usedFallback).toBe(true);
+    expect(res2.explanation).toBe(buildFallbackExplanation(input));
+  });
 });

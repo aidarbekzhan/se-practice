@@ -96,13 +96,16 @@ function validateOutput(raw, input) {
 
   const lower = text.toLowerCase();
   if (input.isAvailable) {
-    if (/\b(unavailable|not available|cannot be booked|blocked|overlaps?)\b/.test(lower)) {
+    if (
+      !/\bavailable\b/.test(lower) ||
+      /\b(unavailable|not\s+available|cannot\s+be\s+booked|can't\s+be\s+booked|blocked|overlaps?|reserved|closed)\b/.test(lower)
+    ) {
       return null;
     }
   } else {
-    const claimsAvailable =
-      /\bis available\b/.test(lower) && !/\bnot available\b/.test(lower) && !/\bunavailable\b/.test(lower);
-    if (claimsAvailable) {
+    const statesUnavailable = /\b(unavailable|not\s+available|cannot\s+be\s+booked|can't\s+be\s+booked)\b/.test(lower);
+    const claimsAvailable = /(?<!not\s)\b(is\s+available|can\s+be\s+booked|will\s+be\s+available|is\s+free)\b/.test(lower);
+    if (!statesUnavailable || claimsAvailable) {
       return null;
     }
   }
