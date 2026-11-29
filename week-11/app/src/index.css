@@ -125,6 +125,58 @@ body {
   background-color: #1d4ed8;
 }
 
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.btn-secondary {
+  background-color: #0f172a;
+}
+
+.btn-secondary:hover {
+  background-color: #1e293b;
+}
+
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.explanation-card {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px dashed #cbd5e1;
+  background-color: #f8fafc;
+}
+
+.explanation-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.explanation-text {
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.explanation-error {
+  font-size: 14px;
+  color: #b91c1c;
+}
+
+@media (max-width: 640px) {
+  .button-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 .badge {
   display: inline-block;
   padding: 6px 14px;

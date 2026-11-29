@@ -1,6 +1,7 @@
 ﻿import React, { useState } from 'react';
-import { canBook } from './booking';
-import { checkRoomAvailability, toMinutes, formatMinutes } from './availability.js';
+import { availabilityReason, canBook } from './booking';
+import { checkRoomAvailability, toMinutes } from './availability.js';
+import { explainAvailability, mockAdapter } from './explain.js';
 
 const INITIAL_ROOMS = [
   {
@@ -20,7 +21,7 @@ const INITIAL_ROOMS = [
 ];
 
 export default function App() {
-  const [rooms, setRooms] = useState(INITIAL_ROOMS);
+  const [rooms] = useState(INITIAL_ROOMS);
   const [selectedRoomId, setSelectedRoomId] = useState('room-101');
   const [isBlocked, setIsBlocked] = useState(false);
   const [currentTime, setCurrentTime] = useState('09:00');
@@ -28,10 +29,13 @@ export default function App() {
   const [endTime, setEndTime] = useState('12:00');
   const [isEndOfDay, setIsEndOfDay] = useState(false);
   const [decision, setDecision] = useState(null);
+  const [simulateFailure, setSimulateFailure] = useState(false);
+  const [explanationState, setExplanationState] = useState(null);
+  const [isExplaining, setIsExplaining] = useState(false);
 
   const currentRoom = rooms.find(r => r.id === selectedRoomId) || rooms[0];
 
-  const handleCheck = () => {
+  const computeDecision = () => {
     const startMinutes = toMinutes(startTime);
     const endMinutes = isEndOfDay ? 1440 : toMinutes(endTime);
     const currentMinutes = toMinutes(currentTime);
@@ -41,21 +45,69 @@ export default function App() {
       isBlocked: isBlocked || currentRoom.isBlocked
     };
 
-    // Evaluated via pure extracted canBook decision engine
-    const available = canBook({
+    const params = {
       start: startMinutes,
       end: endMinutes,
       now: currentMinutes,
       blocked: roomToCheck.isBlocked,
       bookings: roomToCheck.bookings
-    });
+    };
+
+    // Evaluated via pure extracted canBook decision engine
+    const available = canBook(params);
+    const reasonCode = availabilityReason(params);
 
     // Pure check: provides descriptive feedback while respecting canBook decision
     const result = checkRoomAvailability(roomToCheck, startMinutes, endMinutes, currentMinutes);
-    setDecision({
+    return {
       available,
-      reason: result.reason
-    });
+      reasonCode,
+      reason: result.reason,
+      roomLabel: currentRoom.name,
+      start: startTime,
+      end: isEndOfDay ? '24:00' : endTime
+    };
+  };
+
+  const handleCheck = () => {
+    setDecision(computeDecision());
+    setExplanationState(null);
+  };
+
+  const handleExplain = async () => {
+    const nextDecision = computeDecision();
+    setDecision(nextDecision);
+    setIsExplaining(true);
+
+    const failingAdapter = async () => {
+      throw new Error('Simulated adapter failure');
+    };
+
+    try {
+      const res = await explainAvailability(
+        {
+          roomLabel: nextDecision.roomLabel,
+          start: nextDecision.start,
+          end: nextDecision.end,
+          isAvailable: nextDecision.available,
+          reasonCode: nextDecision.reasonCode
+        },
+        simulateFailure ? failingAdapter : mockAdapter
+      );
+      setExplanationState({
+        text: res.explanation,
+        usedFallback: res.usedFallback,
+        error: null
+      });
+    } catch (err) {
+      setExplanationState({
+        text: null,
+        usedFallback: false,
+        error: err.message || 'Invalid explanation request.'
+      });
+    } finally {
+      setIsExplaining(false);
+    }
   };
 
   return (
@@ -79,6 +131,7 @@ export default function App() {
                 const r = rooms.find(item => item.id === id);
                 setIsBlocked(r ? r.isBlocked : false);
                 setDecision(null);
+                setExplanationState(null);
               }}
             >
               {rooms.map(r => (
@@ -96,7 +149,10 @@ export default function App() {
               type="time"
               className="form-control"
               value={currentTime}
-              onChange={e => setCurrentTime(e.target.value)}
+              onChange={e => {
+                setCurrentTime(e.target.value);
+                setExplanationState(null);
+              }}
             />
           </div>
         </div>
@@ -106,7 +162,10 @@ export default function App() {
             <input
               type="checkbox"
               checked={isBlocked}
-              onChange={e => setIsBlocked(e.target.checked)}
+              onChange={e => {
+                setIsBlocked(e.target.checked);
+                setExplanationState(null);
+              }}
             />
             Mark room as blocked (Maintenance / Reserved)
           </label>
@@ -120,7 +179,10 @@ export default function App() {
               type="time"
               className="form-control"
               value={startTime}
-              onChange={e => setStartTime(e.target.value)}
+              onChange={e => {
+                setStartTime(e.target.value);
+                setExplanationState(null);
+              }}
             />
           </div>
 
@@ -132,22 +194,42 @@ export default function App() {
               className="form-control"
               value={endTime}
               disabled={isEndOfDay}
-              onChange={e => setEndTime(e.target.value)}
+              onChange={e => {
+                setEndTime(e.target.value);
+                setExplanationState(null);
+              }}
             />
             <label className="checkbox-label">
               <input
                 type="checkbox"
                 checked={isEndOfDay}
-                onChange={e => setIsEndOfDay(e.target.checked)}
+                onChange={e => {
+                  setIsEndOfDay(e.target.checked);
+                  setExplanationState(null);
+                }}
               />
               Book until End of Day (24:00)
             </label>
           </div>
         </div>
 
-        <div>
+        <div className="form-group">
+          <label className="checkbox-label">
+            <input
+              type="checkbox"
+              checked={simulateFailure}
+              onChange={e => setSimulateFailure(e.target.checked)}
+            />
+            Simulate API failure (show deterministic fallback)
+          </label>
+        </div>
+
+        <div className="button-row">
           <button className="btn" onClick={handleCheck}>
             Check Availability
+          </button>
+          <button className="btn btn-secondary" onClick={handleExplain} disabled={isExplaining}>
+            {isExplaining ? 'Explaining...' : 'Explain availability'}
           </button>
         </div>
 
@@ -160,6 +242,21 @@ export default function App() {
               </span>
             </div>
             <div className="result-reason">{decision.reason}</div>
+          </div>
+        )}
+
+        {explanationState && (
+          <div className="explanation-card">
+            <div className="explanation-label">
+              {explanationState.usedFallback
+                ? 'Generated explanation (deterministic fallback), not a booking decision'
+                : 'Generated explanation (mock), not a booking decision'}
+            </div>
+            {explanationState.error ? (
+              <div className="explanation-error">{explanationState.error}</div>
+            ) : (
+              <p className="explanation-text">{explanationState.text}</p>
+            )}
           </div>
         )}
       </div>
