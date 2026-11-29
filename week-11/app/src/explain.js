@@ -10,7 +10,9 @@ export const REASON_CODES = [
 export const DEFAULT_TIMEOUT_MS = 2500;
 
 export const SYSTEM_INSTRUCTION =
-  'Explain the room availability decision in at most two short sentences using only the supplied fields (roomLabel, start, end, isAvailable, reasonCode). Never invent times, bookings, or people, and never contradict isAvailable.';
+  'Turn the availability JSON into a student-friendly explanation in 1-2 sentences using only the provided fields. Do not invent facts or override isAvailable.\n' +
+  'Example input: {"roomLabel":"Room 204","start":"14:00","end":"15:00","isAvailable":false,"reasonCode":"too_long"}\n' +
+  'Example output: Room 204 is unavailable from 14:00 to 15:00 because the requested booking exceeds the maximum allowed duration.';
 
 const START_TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 const END_TIME_RE = /^(([01]\d|2[0-3]):[0-5]\d|24:00)$/;
