@@ -16,7 +16,8 @@ export const SYSTEM_INSTRUCTION =
 
 const START_TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 const END_TIME_RE = /^(([01]\d|2[0-3]):[0-5]\d|24:00)$/;
-const ANY_TIME_RE = /\b\d{1,2}:\d{2}\b/g;
+const ANY_TIME_RE = /(?<!\d)\d{1,2}:\d{2}(?!\d)/g;
+const AM_PM_TIME_RE = /\b(?:1[0-2]|0?[1-9])(?::[0-5]\d)?\s*(?:a\.?m\.?|p\.?m\.?)\b/i;
 
 function validateInput(input) {
   if (!input || typeof input !== 'object') {
@@ -108,6 +109,10 @@ function validateOutput(raw, input) {
     if (!statesUnavailable || claimsAvailable) {
       return null;
     }
+  }
+
+  if (AM_PM_TIME_RE.test(text)) {
+    return null;
   }
 
   const mentionedTimes = text.match(ANY_TIME_RE) || [];
