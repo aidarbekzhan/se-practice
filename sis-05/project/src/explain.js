@@ -18,6 +18,8 @@ const START_TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
 const END_TIME_RE = /^(([01]\d|2[0-3]):[0-5]\d|24:00)$/;
 const ANY_TIME_RE = /(?<!\d)\d{1,2}:\d{2}(?!\d)/g;
 const AM_PM_TIME_RE = /\b(?:1[0-2]|0?[1-9])(?::[0-5]\d)?\s*(?:a\.?m\.?|p\.?m\.?)\b/i;
+const CONTROL_CHAR_RE = /[\u0000-\u001f\u007f]/;
+const URL_RE = /\b(?:https?:\/\/|www\.)\S+/i;
 
 function validateInput(input) {
   if (!input || typeof input !== 'object') {
@@ -32,6 +34,9 @@ function validateInput(input) {
   const trimmedRoom = roomLabel.trim();
   if (trimmedRoom.length === 0 || trimmedRoom.length > 60) {
     throw new Error('roomLabel must be 1 to 60 characters after trimming.');
+  }
+  if (CONTROL_CHAR_RE.test(roomLabel)) {
+    throw new Error('roomLabel must not contain control characters.');
   }
 
   if (typeof start !== 'string' || !START_TIME_RE.test(start)) {
@@ -105,10 +110,14 @@ function validateOutput(raw, input) {
     }
   } else {
     const statesUnavailable = /\b(unavailable|not\s+available|cannot\s+be\s+booked|can't\s+be\s+booked)\b/.test(lower);
-    const claimsAvailable = /(?<!not\s)\b(is\s+available|can\s+be\s+booked|will\s+be\s+available|is\s+free)\b/.test(lower);
+    const claimsAvailable = /(?<!not\s)\b(is\s+available|can\s+be\s+booked|will\s+be\s+available|is\s+free|booking\s+is\s+permitted|permitted\s+to\s+book|allowed\s+to\s+book|free\s+to\s+book|slot\s+is\s+open)\b/.test(lower);
     if (!statesUnavailable || claimsAvailable) {
       return null;
     }
+  }
+
+  if (URL_RE.test(text)) {
+    return null;
   }
 
   if (AM_PM_TIME_RE.test(text)) {
