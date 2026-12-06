@@ -20,8 +20,8 @@ export const FIXED_BOOKINGS = Object.freeze([
  * @returns {'available'|'invalid_time'|'past_time'|'too_long'|'room_blocked'|'overlap'}
  */
 export function availabilityReason({ start, end, now, blocked, bookings = [] } = {}) {
-  if (start === undefined || end === undefined || now === undefined) return 'invalid_time';
-  if (!(0 <= start && start < end && end <= 1440)) return 'invalid_time';
+  if (!Number.isInteger(start) || !Number.isInteger(end) || !Number.isInteger(now)) return 'invalid_time';
+  if (!(0 <= start && start < end && end <= 1440) || now < 0 || now > 1440) return 'invalid_time';
   if (!(start > now)) return 'past_time';
   if (end - start > 120) return 'too_long';
   if (blocked) return 'room_blocked';

@@ -1,5 +1,5 @@
 import { describe, test, expect } from 'vitest';
-import { canBook } from './booking';
+import { availabilityReason, canBook } from './booking';
 
 describe('canBook room availability suite (final improved)', () => {
   const defaultNow = 540; // 09:00
@@ -232,5 +232,13 @@ describe('canBook room availability suite (final improved)', () => {
       blocked: defaultBlocked
     });
     expect(result).toBe(true);
+  });
+
+  test('R2: availabilityReason and canBook reject null, NaN, out-of-range now, and fractional minutes', () => {
+    expect(availabilityReason({ start: 660, end: 720, now: null, blocked: false })).toBe('invalid_time');
+    expect(canBook({ start: 660, end: 720, now: null, blocked: false })).toBe(false);
+    expect(availabilityReason({ start: 660, end: 720, now: NaN, blocked: false })).toBe('invalid_time');
+    expect(availabilityReason({ start: 660, end: 720, now: 1500, blocked: false })).toBe('invalid_time');
+    expect(availabilityReason({ start: 660.5, end: 720, now: 540, blocked: false })).toBe('invalid_time');
   });
 });
