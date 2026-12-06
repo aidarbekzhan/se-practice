@@ -1,73 +1,25 @@
 ﻿import React, { useState } from 'react';
-import { availabilityReason, canBook } from './booking';
-import { checkRoomAvailability, toMinutes } from './availability.js';
+import { evaluateAvailability, FIXED_BOOKINGS, ROOM_NAME } from './booking.js';
 import { explainAvailability, mockAdapter } from './explain.js';
 
-const INITIAL_ROOMS = [
-  {
-    id: 'room-101',
-    name: 'Room 101 (Seminar Room)',
-    isBlocked: false,
-    bookings: [
-      { id: 'b1', title: 'Calculus Discussion', start: 600, end: 660, timeStr: '10:00 - 11:00' }
-    ]
-  },
-  {
-    id: 'room-102',
-    name: 'Room 102 (Lab)',
-    isBlocked: true,
-    bookings: []
-  }
-];
-
 export default function App() {
-  const [rooms] = useState(INITIAL_ROOMS);
-  const [selectedRoomId, setSelectedRoomId] = useState('room-101');
-  const [isBlocked, setIsBlocked] = useState(false);
-  const [currentTime, setCurrentTime] = useState('09:00');
-  const [startTime, setStartTime] = useState('11:00');
-  const [endTime, setEndTime] = useState('12:00');
-  const [isEndOfDay, setIsEndOfDay] = useState(false);
+  const [bookings] = useState(FIXED_BOOKINGS);
+  const [now, setNow] = useState('09:00');
+  const [roomBlocked, setRoomBlocked] = useState('no');
+  const [start, setStart] = useState('11:30');
+  const [durationMinutes, setDurationMinutes] = useState('60');
   const [decision, setDecision] = useState(null);
-  const [simulateFailure, setSimulateFailure] = useState(false);
   const [explanationState, setExplanationState] = useState(null);
   const [isExplaining, setIsExplaining] = useState(false);
 
-  const currentRoom = rooms.find(r => r.id === selectedRoomId) || rooms[0];
-
-  const computeDecision = () => {
-    const startMinutes = toMinutes(startTime);
-    const endMinutes = isEndOfDay ? 1440 : toMinutes(endTime);
-    const currentMinutes = toMinutes(currentTime);
-
-    const roomToCheck = {
-      ...currentRoom,
-      isBlocked: isBlocked || currentRoom.isBlocked
-    };
-
-    const params = {
-      start: startMinutes,
-      end: endMinutes,
-      now: currentMinutes,
-      blocked: roomToCheck.isBlocked,
-      bookings: roomToCheck.bookings
-    };
-
-    // Evaluated via pure extracted canBook decision engine
-    const available = canBook(params);
-    const reasonCode = availabilityReason(params);
-
-    // Pure check: provides descriptive feedback while respecting canBook decision
-    const result = checkRoomAvailability(roomToCheck, startMinutes, endMinutes, currentMinutes);
-    return {
-      available,
-      reasonCode,
-      reason: result.reason,
-      roomLabel: currentRoom.name,
-      start: startTime,
-      end: isEndOfDay ? '24:00' : endTime
-    };
-  };
+  const computeDecision = () =>
+    evaluateAvailability({
+      start,
+      durationMinutes,
+      roomBlocked,
+      now,
+      bookings
+    });
 
   const handleCheck = () => {
     setDecision(computeDecision());
@@ -79,20 +31,16 @@ export default function App() {
     setDecision(nextDecision);
     setIsExplaining(true);
 
-    const failingAdapter = async () => {
-      throw new Error('Simulated adapter failure');
-    };
-
     try {
       const res = await explainAvailability(
         {
-          roomLabel: nextDecision.roomLabel,
-          start: nextDecision.start,
-          end: nextDecision.end,
-          isAvailable: nextDecision.available,
+          roomLabel: ROOM_NAME,
+          start: nextDecision.start || start,
+          end: nextDecision.end || '00:00',
+          isAvailable: nextDecision.isAvailable,
           reasonCode: nextDecision.reasonCode
         },
-        simulateFailure ? failingAdapter : mockAdapter
+        mockAdapter
       );
       setExplanationState({
         text: res.explanation,
@@ -115,145 +63,126 @@ export default function App() {
       <div className="card">
         <div className="header">
           <h1>Smart Campus Room Availability Checker</h1>
-          <p>Verify room availability for meeting slots according to campus booking policy.</p>
+          <p>
+            Checking <strong>{ROOM_NAME}</strong> against the fixed campus booking contract (SC1–SC6).
+          </p>
         </div>
 
         <div className="grid-2">
           <div className="form-group">
-            <label htmlFor="room-select">Selected Room</label>
-            <select
-              id="room-select"
+            <label htmlFor="now-input">Current Time (`now`)</label>
+            <input
+              id="now-input"
+              type="time"
               className="form-control"
-              value={selectedRoomId}
+              value={now}
               onChange={e => {
-                const id = e.target.value;
-                setSelectedRoomId(id);
-                const r = rooms.find(item => item.id === id);
-                setIsBlocked(r ? r.isBlocked : false);
-                setDecision(null);
+                setNow(e.target.value);
+                setExplanationState(null);
+              }}
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="room-blocked">Room Blocked (`roomBlocked`)</label>
+            <select
+              id="room-blocked"
+              className="form-control"
+              value={roomBlocked}
+              onChange={e => {
+                setRoomBlocked(e.target.value);
                 setExplanationState(null);
               }}
             >
-              {rooms.map(r => (
-                <option key={r.id} value={r.id}>
-                  {r.name} {r.isBlocked ? '(Blocked)' : ''}
-                </option>
-              ))}
+              <option value="no">no (Open)</option>
+              <option value="yes">yes (Blocked)</option>
             </select>
           </div>
-
-          <div className="form-group">
-            <label htmlFor="current-time">Supplied Current Time</label>
-            <input
-              id="current-time"
-              type="time"
-              className="form-control"
-              value={currentTime}
-              onChange={e => {
-                setCurrentTime(e.target.value);
-                setExplanationState(null);
-              }}
-            />
-          </div>
-        </div>
-
-        <div className="form-group">
-          <label className="checkbox-label">
-            <input
-              type="checkbox"
-              checked={isBlocked}
-              onChange={e => {
-                setIsBlocked(e.target.checked);
-                setExplanationState(null);
-              }}
-            />
-            Mark room as blocked (Maintenance / Reserved)
-          </label>
         </div>
 
         <div className="grid-2">
           <div className="form-group">
-            <label htmlFor="start-time">Candidate Start Time</label>
+            <label htmlFor="start-time">Start Time (`start`)</label>
             <input
               id="start-time"
               type="time"
               className="form-control"
-              value={startTime}
+              value={start}
               onChange={e => {
-                setStartTime(e.target.value);
+                setStart(e.target.value);
                 setExplanationState(null);
               }}
             />
           </div>
 
           <div className="form-group">
-            <label htmlFor="end-time">Candidate End Time</label>
+            <label htmlFor="duration-minutes">Duration in Minutes (`durationMinutes`)</label>
             <input
-              id="end-time"
-              type="time"
+              id="duration-minutes"
+              type="text"
+              inputMode="numeric"
               className="form-control"
-              value={endTime}
-              disabled={isEndOfDay}
+              placeholder="e.g. 60"
+              value={durationMinutes}
               onChange={e => {
-                setEndTime(e.target.value);
+                setDurationMinutes(e.target.value);
                 setExplanationState(null);
               }}
             />
-            <label className="checkbox-label">
-              <input
-                type="checkbox"
-                checked={isEndOfDay}
-                onChange={e => {
-                  setIsEndOfDay(e.target.checked);
-                  setExplanationState(null);
-                }}
-              />
-              Book until End of Day (24:00)
-            </label>
           </div>
         </div>
 
-        <div className="form-group">
-          <label className="checkbox-label">
-            <input
-              type="checkbox"
-              checked={simulateFailure}
-              onChange={e => setSimulateFailure(e.target.checked)}
-            />
-            Simulate API failure (show deterministic fallback)
-          </label>
-        </div>
-
         <div className="button-row">
-          <button className="btn" onClick={handleCheck}>
+          <button id="check-btn" className="btn" onClick={handleCheck}>
             Check Availability
           </button>
-          <button className="btn btn-secondary" onClick={handleExplain} disabled={isExplaining}>
+          <button
+            id="explain-btn"
+            className="btn btn-secondary"
+            onClick={handleExplain}
+            disabled={isExplaining}
+          >
             {isExplaining ? 'Explaining...' : 'Explain availability'}
           </button>
         </div>
 
         {decision && (
-          <div className={`result-card ${decision.available ? 'available' : 'unavailable'}`}>
+          <div
+            className={`result-card ${decision.isAvailable ? 'available' : 'unavailable'}`}
+            data-testid="decision-card"
+          >
             <div className="result-header">
-              <strong>Availability Decision:</strong>
-              <span className={`badge ${decision.available ? 'badge-available' : 'badge-unavailable'}`}>
-                {decision.available ? 'Available' : 'Unavailable'}
+              <div>
+                <strong>{decision.isAvailable ? 'Available' : 'Unavailable'}</strong>
+                <div className="meta-row">
+                  <span>
+                    <code>isAvailable</code>: <strong>{String(decision.isAvailable)}</strong>
+                  </span>
+                  <span>
+                    <code>reasonCode</code>:{' '}
+                    <code className="reason-pill" data-testid="reason-code">
+                      {decision.reasonCode}
+                    </code>
+                  </span>
+                </div>
+              </div>
+              <span className={`badge ${decision.isAvailable ? 'badge-available' : 'badge-unavailable'}`}>
+                {decision.isAvailable ? 'Available' : 'Unavailable'}
               </span>
             </div>
-            <div className="result-reason">{decision.reason}</div>
+            <p className="result-reason" data-testid="decision-message">
+              {decision.message}
+            </p>
           </div>
         )}
 
         {explanationState && (
           <div className="explanation-card">
             <div className="explanation-label">
-              {explanationState.usedFallback
-                ? 'Generated explanation (deterministic fallback), not a booking decision'
-                : 'Generated explanation (mock), not a booking decision'}
+              {explanationState.usedFallback ? 'Deterministic fallback explanation' : 'Generated explanation (mock)'}
             </div>
             {explanationState.error ? (
-              <div className="explanation-error">{explanationState.error}</div>
+              <p className="explanation-error">{explanationState.error}</p>
             ) : (
               <p className="explanation-text">{explanationState.text}</p>
             )}
@@ -262,26 +191,28 @@ export default function App() {
       </div>
 
       <div className="card">
-        <h3>Existing Bookings for {currentRoom.name}</h3>
+        <h2 style={{ fontSize: '16px', marginBottom: '12px', color: '#0f172a' }}>
+          Existing Bookings for {ROOM_NAME}
+        </h2>
         <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '12px' }}>
-          Checking availability does not alter or confirm any bookings (AC5).
+          Fixed daily bookings (SC5: never modified by availability checks).
         </p>
-        {currentRoom.bookings.length === 0 ? (
-          <div style={{ color: '#64748b', fontSize: '14px' }}>No existing bookings for today.</div>
-        ) : (
-          currentRoom.bookings.map(b => (
-            <div key={b.id} className="booking-item">
-              <span>{b.title}</span>
-              <strong>{b.timeStr}</strong>
-            </div>
-          ))
-        )}
+
+        {bookings.map(b => (
+          <div key={b.id} className="booking-item" data-testid={`booking-${b.id}`}>
+            <span>
+              <strong>{b.id}</strong> — {b.title}
+            </span>
+            <strong>{b.timeStr}</strong>
+          </div>
+        ))}
 
         <ul className="rules-list">
-          <li>• AC1: Candidate interval [start, end) must be strictly after supplied current time.</li>
-          <li>• AC2: Maximum booking length is 120 minutes.</li>
-          <li>• AC3: Blocked rooms cannot be booked.</li>
-          <li>• AC4: Overlaps are rejected; touching endpoints (e.g. 11:00-12:00 after 10:00-11:00) are allowed.</li>
+          <li>SC1: Start time must be in the future (`start &gt; now`).</li>
+          <li>SC2: Duration must be a whole number from 1 to 120 minutes, ending by 24:00.</li>
+          <li>SC3: Overlapping bookings are unavailable; touching endpoints are allowed.</li>
+          <li>SC4: Blocked room (`roomBlocked = yes`) is unavailable.</li>
+          <li>SC5–SC6: Clear decision and reasonCode without altering existing bookings.</li>
         </ul>
       </div>
     </div>

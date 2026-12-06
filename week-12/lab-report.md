@@ -103,14 +103,17 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | Part | File in `app/` (and function) | What it does |
 | --- | --- | --- |
-| Validation | | |
-| Availability calculation | | |
-| UI display | | |
+| Validation | `src/validation.js` (`validateAvailabilityInput`, `parseTimeHHMM`, `formatMinutesHHMM`) | Parses `start` and `now` (`HH:MM`), checks `durationMinutes` is a whole integer > 0, checks `end <= 24:00`, and normalizes `roomBlocked` (`yes`/`no`). |
+| Availability calculation | `src/booking.js` (`evaluateAvailability`, `availabilityReason`, `canBook`) | Evaluates deterministic rules in exact §3.3 order against immutable `FIXED_BOOKINGS` (`B1`, `B2`) and returns `{ isAvailable, reasonCode, message }`. |
+| UI display | `src/App.jsx` (and `src/index.css`) | Renders inputs (`now`, `roomBlocked`, `start`, `durationMinutes`), displays `isAvailable`, `reasonCode`, `message` as plain text (no `innerHTML`), and shows read-only `B1`/`B2`. |
 
 ### 4.2 How to run it
 
 ```text
-(paste here)
+cd week-12/app
+npm ci
+npx vitest run
+npx vite --port 5173
 ```
 
 ### 4.3 The implementation prompt and the answer
@@ -119,14 +122,21 @@ What you sent, exactly (the deck's prompt with `[environment]` replaced, and the
 it):
 
 ```text
-(paste here)
+Act as a software engineering assistant. Implement the Smart Campus availability contract in my Vite + React + JavaScript project (week-12/app). Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
+
+Contract (§3): Room A-101, fixed bookings B1 10:00-11:00 and B2 14:00-15:00, inputs start (HH:MM), durationMinutes (whole number), roomBlocked (yes/no), now (HH:MM, 09:00 in tests); outputs isAvailable, reasonCode (invalid_time, past_time, too_long, room_blocked, overlap, available in that exact order), message.
 ```
 
 The assistant's answer, pasted unedited (its description of each changed file is enough if the code
 is long):
 
 ```text
-(paste here)
+Implemented the Week 12 Smart Campus availability contract in week-12/app with three separated layers:
+- src/validation.js: added parseTimeHHMM, formatMinutesHHMM, and validateAvailabilityInput to validate HH:MM inputs, reject non-integer or <= 0 durationMinutes (including strings like "abc" or "-5"), reject end > 24:00, and normalize roomBlocked.
+- src/booking.js: added ROOM_NAME ("Room A-101"), immutable FIXED_BOOKINGS (B1 10:00-11:00, B2 14:00-15:00), and evaluateAvailability while preserving existing availabilityReason and canBook functions in exact rule order (invalid_time, past_time, too_long, room_blocked, overlap, available).
+- src/App.jsx & src/index.css: replaced end-time controls with start (HH:MM), durationMinutes (text numeric input), roomBlocked (yes/no select), and now (HH:MM); displayed isAvailable, reasonCode pill, plain-text message, and read-only B1/B2 bookings with responsive layout.
+- src/contract.test.js: added 10 Vitest unit tests covering T1-T8, hostile/invalid inputs, end > 24:00, and rule precedence.
+Limitations: booking data is client-side fictional constant data (no backend persistence or authentication). Ran npx vitest run: 3 test files passed (42/42 tests).
 ```
 
 ### 4.4 Every changed file, decided
@@ -135,13 +145,18 @@ is long):
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| `src/validation.js` | Created input validation & HH:MM parser (`validateAvailabilityInput`) | accept | Separates input parsing and Rule 1 (`invalid_time`) from booking logic; rejects non-integers and hostile strings safely. |
+| `src/booking.js` | Added `ROOM_NAME`, `FIXED_BOOKINGS` (B1 & B2), and `evaluateAvailability` | accept | Preserves existing `availabilityReason`/`canBook` rules in exact §3.3 order without mutating `bookings`. |
+| `src/App.jsx` | Updated UI to take `start`, `durationMinutes`, `roomBlocked`, `now` and show `isAvailable`, `reasonCode`, `message` | accept | Meets §3.2/§3.3 contract, renders outputs as React text nodes (no `innerHTML`), and keeps B1/B2 read-only. |
+| `src/index.css` | Added `.meta-row`, `.reason-pill`, and flex-wrap styling on `.result-header` | accept | Keeps `reasonCode` badge readable and prevents horizontal overflow on 390px phone screens. |
+| `src/contract.test.js` | Added 10 tests for T1–T8, invalid/hostile inputs, and precedence | accept | Covers every §3.5 case and security input without modifying §3.3 rules; all 42 tests verified passing. |
 
 ### 4.5 Desktop and narrow screens
 
 <!-- What evidence/code-desktop.png and evidence/code-narrow.png show, and anything you changed so the
      page works at phone width. Write below this line -->
+
+`evidence/code-desktop.png` (1280x800) shows the two-column form (`now = 09:00`, `roomBlocked = no`, `start = 11:30`, `durationMinutes = 60`) with the T1 `Available` result (`isAvailable: true`, `reasonCode: available`, `Room A-101 is available 11:30-12:30.`) and the read-only B1/B2 bookings card. `evidence/code-narrow.png` (390x844) shows the single-column mobile layout (`@media (max-width: 640px)` collapsing `.grid-2` and `.button-row` to `1fr`, plus `flex-wrap: wrap` on `.result-header`) with 0 horizontal overflow across all 56 visible elements.
 
 ---
 
@@ -190,14 +205,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | 11:30, 60 min (now 09:00, blocked = no) | Available · `available` | | | | |
-| T2 | 10:30, 60 min (now 09:00, blocked = no) | Unavailable · `overlap` | | | | |
-| T3 | 11:30, 60 min, blocked = yes (now 09:00) | Unavailable · `room_blocked` | | | | |
-| T4 | 11:30, 0 min (now 09:00, blocked = no) | validation error · `invalid_time` | | | | |
-| T5 | 11:30, 121 min (now 09:00, blocked = no) | validation error · `too_long` | | | | |
-| T6 | 08:00, 30 min (now 09:00, blocked = no) | validation error · `past_time` | | | | |
-| T7 | 13:00, 60 min (ends when B2 starts; now 09:00, blocked = no) | Available · `available` | | | | |
-| T8 | run T1–T7, then inspect bookings | still exactly B1 and B2 · `unchanged` | | | | |
+| T1 | 11:30, 60 min (now 09:00, blocked = no) | Available · `available` | `isAvailable: true`, `reasonCode: available`, `Room A-101 is available 11:30-12:30.` | PASS | | |
+| T2 | 10:30, 60 min (now 09:00, blocked = no) | Unavailable · `overlap` | `isAvailable: false`, `reasonCode: overlap`, `Overlaps the booking B1 10:00-11:00.` | PASS | | |
+| T3 | 11:30, 60 min, blocked = yes (now 09:00) | Unavailable · `room_blocked` | `isAvailable: false`, `reasonCode: room_blocked`, `Room A-101 is blocked.` | PASS | | |
+| T4 | 11:30, 0 min (now 09:00, blocked = no) | validation error · `invalid_time` | `isAvailable: false`, `reasonCode: invalid_time`, `Enter a duration from 1 to 120 minutes.` | PASS | | |
+| T5 | 11:30, 121 min (now 09:00, blocked = no) | validation error · `too_long` | `isAvailable: false`, `reasonCode: too_long`, `A booking can last at most 120 minutes.` | PASS | | |
+| T6 | 08:00, 30 min (now 09:00, blocked = no) | validation error · `past_time` | `isAvailable: false`, `reasonCode: past_time`, `Choose a start time later than now (09:00).` | PASS | | |
+| T7 | 13:00, 60 min (ends when B2 starts; now 09:00, blocked = no) | Available · `available` | `isAvailable: true`, `reasonCode: available`, `Room A-101 is available 13:00-14:00.` | PASS | | |
+| T8 | run T1–T7, then inspect bookings | still exactly B1 and B2 · `unchanged` | Existing Bookings still shows exactly B1 (`10:00-11:00`) and B2 (`14:00-15:00`); `unchanged`. | PASS | | |
 
 ---
 
