@@ -1,0 +1,59 @@
+# week-12/submission.yml — your declaration for this lab.
+#
+# Facts only. Every explanation goes in lab-report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+week: "12"
+
+student:
+  name: Aidar Bekzhan
+  student_id: 25B031167
+  github: aidarbekzhan
+
+assistant:
+  tool: Antigravity
+  model: Gemini 4 Hydrogen
+
+project:
+  starting_point: week-11
+  baseline_commit: 4bec71d
+  language: js
+  lowcode_builder: Google Sheets + Google Form
+  lowcode_plan: free (Google Personal)
+
+counts:
+  code_pass: 8
+  lowcode_pass: 8
+  lowcode_simulated: 0
+  claims_checked: 4
+
+decision:
+  recommended: code-based
+
+checker:
+  pass: 18
+  fail: 0
+  error: 0
+  commit: 0a3511b
+  known_fails: []
+
+review_findings:
+  - "T1-T8: both code-based and Google Sheets Checker passed 8/8 cases and left Bookings B1/B2 unchanged in T8"
+  - "SC6: Google Sheets AND(ISNUMBER(B4), B4>0, B4=INT(B4)) does not short-circuit, returning #VALUE! on abc and <img...> instead of invalid_time"
+  - "SC5: linked Google Form cannot display live isAvailable, reasonCode, or message without Apps Script, while CSV export stripped Checker formulas"
+  - "validation.js: code-based build passed all DAST inputs with invalid_time and npm audit --omit=dev confirmed 0 production vulnerabilities despite 2 dev-dep advisories"
+
+honesty:
+  contract_before_build: yes
+  booking_rules_unchanged: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes

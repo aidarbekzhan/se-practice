@@ -1,0 +1,16 @@
+Smart Campus Room A-101 Availability Checker,
+Field,Value
+start,11:30
+durationMinutes,60
+roomBlocked,no
+now,9:00
+,
+startMinutes,0:00
+nowMinutes,0:00
+durationValid,TRUE
+endMinutes,0:00
+overlapCount,0
+,
+reasonCode,available
+isAvailable,TRUE
+message,Room A-101 is available 11:30-12:30.
