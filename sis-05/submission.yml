@@ -1,0 +1,51 @@
+schema: 1
+assignment: "sis-05"
+
+student:
+  name: Aidar Bekzhan
+  student_id: 25B031167
+  group: CS (SITE)
+  github: aidarbekzhan
+
+assistant:
+  tool: Antigravity
+  model: Gemini 4 Hydrogen
+
+project:
+  name: Smart Campus Room Availability Checker
+  language: javascript
+  origin: smart-campus
+  baseline_commit: 489f3a0
+
+counts:
+  findings: 7
+  risks: 7
+  risks_confirmed: 6
+  exchanges: 3
+
+decision:
+  pattern: not-warranted
+  level: 0
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: conditional
+
+checker:
+  pass: 22
+  fail: 1
+  error: 0
+  commit: b343c18
+  known_fails: [L14]
+
+review_findings:
+  - "R1: src/explain.js validateInput accepted newlines in roomLabel and validateOutput returned usedFallback: false for 'booking is permitted at http://evil.example.' - confirmed and mitigated"
+  - "R2: src/booking.js availabilityReason returned 'available' for now: null and start: 660.5, and 'past_time' for now: NaN - confirmed and mitigated"
+  - "R3: src/App.jsx line 39 substitutes '00:00' when evaluateAvailability returns end: null on invalid_time - confirmed"
+  - "1b: package.json has no lint or typecheck script, keeping readiness at Level 0 by the 80% rule - confirmed"
+
+honesty:
+  baseline_unchanged: yes
+  review_was_read_only: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
