@@ -1,0 +1,63 @@
+# tsis-01/submission.yml — your declaration for the TSIS (the brief's 04_Demo.txt, as facts).
+#
+# Facts only. Every explanation goes in report.md; nothing here repeats prose.
+# NO CREDENTIALS of any kind: no passwords, no test accounts. A login is shown at the defence.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+assignment: "tsis-01"           # do not edit
+
+student:
+  name: "Aidar Bekzhan"         # as in the university register
+  student_id: "25B031167"       # here only: never on the website
+  group: "Monday 16:00-19:00"   # your group code, as in the timetable
+  github: "aidarbekzhan"        # username only, not a URL
+
+assistant:
+  tool: "Antigravity"           # the vibe-coding platform or assistant
+  model: "Gemini 4 Hydrogen (High)" # exact model with version
+
+site:                           # fill exact deployed values in CP5
+  url: ""                       # https://your-name.infinityfreeapp.com  - HTTPS, no student ID
+  final_commit: ""              # the commit the release was built from
+  release_tag: "tsis-01-release"
+  launch_date: ""               # YYYY-MM-DD
+  languages: [kk, ru, en]       # the language codes of the site
+  authentication: "none"        # none | implemented
+
+counts:                         # verified against tests/check_tsis.py --json
+  functional_requirements: 8
+  nonfunctional_requirements: 7
+  user_stories: 6
+  acceptance_criteria: 6
+  tests: 12
+  tests_passed: 11
+  exchanges: 6
+
+checker:                        # from your LAST run of python tests/check_tsis.py
+  pass: 20
+  fail: 6
+  error: 0
+  commit: ""                    # git rev-parse --short HEAD after committing final files
+  known_fails: [E1, E2, L4, L7, L14, L15]
+
+review_findings:
+  - "NFR-03: site/css/styles.css --accent-strong (#3b82f6) had 3.68:1 contrast on white; darkened to #2563eb (5.17:1) - accepted"
+  - "FR-08: site/css/styles.css .emblem-frame img overrode [hidden] and site/js/app.js missed pre-DOMContentLoaded image error; fixed both - accepted"
+  - "FR-07: site/index.html and site/js/app.js lacked aria-invalid and maxlength on contact inputs; added both plus error border styling - accepted"
+  - "FR-08: site/404.html kept ./ relative paths for local preview instead of /, while adding lang=kk and lang=ru spans - corrected"
+
+honesty:                        # fill yes/no yourself after completing remaining manual steps
+  free_plans_only:
+  content_truthful:
+  no_private_data_published:
+  permissions_obtained:
+  translations_reviewed:
+  runs_unedited:
+  ai_usage_disclosed:
