@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal website of Aidar Bekzhan, KBTU SITE student. Education, GymBooking backend group project, volleyball hobby, banking career goals, and public contacts.">
+  <meta name="theme-color" content="#0b0f17">
+  <title>Aidar Bekzhan — Personal Website</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skip">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" data-i18n-aria="a11y.brandLabel" aria-label="Aidar Bekzhan home">
+        <span class="brand-badge" aria-hidden="true">AB</span>
+        <span class="brand-text" data-i18n="brand.name">Aidar Bekzhan</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" data-i18n-aria="a11y.primaryNav" aria-label="Primary navigation">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#learning" data-i18n="nav.learning">Projects</a>
+        <a href="#hobbies" data-i18n="nav.hobbies">Goals &amp; Hobby</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" data-i18n-aria="a11y.themeToggle" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="theme-label" data-i18n="theme.light">Light</span>
+        </button>
+
+        <div class="lang-switch" role="group" data-i18n-aria="a11y.langSwitcher" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">ҚАЗ</button>
+          <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="false">РУС</button>
+          <button type="button" class="lang-btn is-active" data-lang="en" lang="en" aria-pressed="true">ENG</button>
+        </div>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" data-i18n-aria="nav.menuToggle" aria-label="Toggle navigation menu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div id="locale-alert" class="container locale-alert" role="status" hidden></div>
+
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="hero.eyebrow">KBTU SITE · AI-Driven Software Engineering</p>
+          <h1 id="hero-title" data-i18n="hero.title">Aidar Bekzhan</h1>
+          <p class="lead" data-i18n="hero.subtitle">
+            KBTU SITE student building my software engineering foundation — from my first backend role in the GymBooking System group project to future developer or analyst work in the banking sector.
+          </p>
+
+          <div class="pill-row" aria-label="Highlights">
+            <span class="pill" data-i18n="hero.pill1">Backend · GymBooking</span>
+            <span class="pill" data-i18n="hero.pill2">Goal: Banking Dev / Analyst</span>
+            <span class="pill" data-i18n="hero.pill3">Volleyball</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact" data-i18n="hero.ctaContact">Get in touch</a>
+            <a class="btn btn-secondary" href="https://github.com/aidarbekzhan" target="_blank" rel="noopener noreferrer" data-i18n="hero.ctaGithub">GitHub</a>
+            <a class="btn btn-secondary" href="https://www.linkedin.com/in/bekzhan-aidar-6b80b1386/" target="_blank" rel="noopener noreferrer" data-i18n="hero.ctaLinkedin">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="emblem-frame">
+            <img id="profile-emblem" src="./assets/avatar-monogram.svg" width="220" height="220" alt="Aidar Bekzhan monogram emblem">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="about-title" data-i18n="about.title">About &amp; Education</h2>
+          <p class="section-desc" data-i18n="about.subtitle">My academic path from school to KBTU SITE.</p>
+        </div>
+
+        <div class="card-grid two-col">
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="about.schoolTitle">High School</h3>
+            <p data-i18n="about.schoolText">
+              Graduated from Baltabay Nurlybekov Secondary School, where I built the discipline and analytical mindset that led me into software engineering.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 data-i18n="about.eduTitle">KBTU · SITE</h3>
+            <p data-i18n="about.eduText">
+              Currently studying at the Kazakh-British Technical University (KBTU), School of Information Technology and Engineering (SITE), taking AI-Driven Software Engineering (Fall 2026).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="learning" aria-labelledby="learning-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="learning-title" data-i18n="learning.title">Projects &amp; Coursework</h2>
+          <p class="section-desc" data-i18n="learning.subtitle">Real team and study work — honest about my role and current stage.</p>
+        </div>
+
+        <div class="card-grid three-col">
+          <article class="card card-featured reveal">
+            <span class="tag" data-i18n="learning.card1Tag">Group Project · Backend</span>
+            <h3 data-i18n="learning.card1Title">GymBooking System</h3>
+            <p data-i18n="learning.card1Text">
+              My first team software project. I worked mainly on the backend: server-side booking logic, data structure, and coordinating API behavior with teammates.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <span class="tag" data-i18n="learning.card2Tag">Coursework</span>
+            <h3 data-i18n="learning.card2Title">TSIS #01 Personal Website</h3>
+            <p data-i18n="learning.card2Text">
+              A documented trilingual web project (KK/RU/EN) built with requirements, wireframes, UML diagrams, dark/light themes, and structured testing.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <span class="tag tag-muted" data-i18n="learning.card3Tag">Practice</span>
+            <h3 data-i18n="learning.card3Title">se-practice on GitHub</h3>
+            <p data-i18n="learning.card3Text">
+              Weekly version control and AI-driven engineering exercises on GitHub (@aidarbekzhan), learning how to review, test, and verify generated code.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hobbies" aria-labelledby="hobbies-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="hobbies-title" data-i18n="hobbies.title">Hobbies &amp; Future Goals</h2>
+          <p class="section-desc" data-i18n="hobbies.subtitle">Teamwork off the screen and my career direction after university.</p>
+        </div>
+
+        <div class="card-grid two-col">
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                <path d="M2 12h20"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="hobbies.volleyballTitle">Volleyball</h3>
+            <p data-i18n="hobbies.volleyballText">
+              Volleyball is my main hobby. Playing on a team sharpens communication, fast decision-making under pressure, and consistency — the same habits needed in group engineering work.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="hobbies.goalsTitle">Career Goal: Banking Dev or Analyst</h3>
+            <p data-i18n="hobbies.goalsText">
+              My goal is to graduate strongly from KBTU and join a banking or fintech company as a software developer or analyst, working on reliable systems and data-driven solutions.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="contact-title" data-i18n="contact.title">Contact &amp; Privacy</h2>
+          <p class="section-desc" data-i18n="contact.subtitle">Simple, public ways to reach me without exposing unnecessary personal data.</p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="card contact-info reveal">
+            <h3 data-i18n="contact.directTitle">Public Channels</h3>
+            <ul class="contact-list">
+              <li>
+                <span class="label" data-i18n="contact.emailLabel">Email</span>
+                <div class="email-row">
+                  <a href="mailto:aidarbekzhan334@gmail.com">aidarbekzhan334@gmail.com</a>
+                  <button type="button" class="copy-btn" id="copy-email-btn" data-i18n="contact.copyEmail">Copy</button>
+                </div>
+                <span class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></span>
+              </li>
+              <li>
+                <span class="label" data-i18n="contact.githubLabel">GitHub</span>
+                <a href="https://github.com/aidarbekzhan" target="_blank" rel="noopener noreferrer">@aidarbekzhan</a>
+              </li>
+              <li>
+                <span class="label" data-i18n="contact.linkedinLabel">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/bekzhan-aidar-6b80b1386/" target="_blank" rel="noopener noreferrer">bekzhan-aidar</a>
+              </li>
+            </ul>
+
+            <div class="privacy-box">
+              <h4 data-i18n="privacy.title">Privacy Statement</h4>
+              <p data-i18n="privacy.text">
+                This static site uses no cookies, no analytics trackers, and collects no server-side data. Private identifiers such as student ID, phone number, address, and academic records are intentionally excluded.
+              </p>
+            </div>
+          </div>
+
+          <form class="card contact-form reveal" id="contact-form" novalidate>
+            <h3 data-i18n="contact.formTitle">Send a Message</h3>
+
+            <div class="field">
+              <label for="sender-name" data-i18n="contact.nameLabel">Your Name</label>
+              <input id="sender-name" name="name" type="text" maxlength="100" autocomplete="name" required aria-describedby="form-status" data-i18n-placeholder="contact.namePlaceholder" placeholder="Enter your name">
+            </div>
+
+            <div class="field">
+              <label for="sender-email" data-i18n="contact.emailInputLabel">Your Email</label>
+              <input id="sender-email" name="email" type="email" maxlength="150" autocomplete="email" required aria-describedby="form-status" data-i18n-placeholder="contact.emailPlaceholder" placeholder="name@example.com">
+            </div>
+
+            <div class="field">
+              <label for="sender-message" data-i18n="contact.messageLabel">Message</label>
+              <textarea id="sender-message" name="message" rows="4" maxlength="1200" required aria-describedby="form-status" data-i18n-placeholder="contact.messagePlaceholder" placeholder="Write a short message..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" data-i18n="contact.submitButton">Prepare Email</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p data-i18n="footer.copy">© 2026 Aidar Bekzhan · KBTU SITE</p>
+      <div class="lang-switch lang-switch-footer" role="group" data-i18n-aria="a11y.footerLangSwitcher" aria-label="Footer language switcher">
+        <button type="button" class="lang-btn" data-lang="kk" lang="kk" aria-pressed="false">ҚАЗ</button>
+        <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="false">РУС</button>
+        <button type="button" class="lang-btn is-active" data-lang="en" lang="en" aria-pressed="true">ENG</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

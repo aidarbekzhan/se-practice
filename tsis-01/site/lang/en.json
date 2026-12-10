@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "title": "Aidar Bekzhan — Personal Website",
+    "description": "Personal website of Aidar Bekzhan, KBTU SITE student. Education, GymBooking backend group project, volleyball hobby, banking career goals, and public contacts."
+  },
+  "a11y": {
+    "skip": "Skip to main content",
+    "emblemAlt": "Aidar Bekzhan monogram emblem",
+    "brandLabel": "Aidar Bekzhan home",
+    "primaryNav": "Primary navigation",
+    "langSwitcher": "Language switcher",
+    "footerLangSwitcher": "Footer language switcher",
+    "themeToggle": "Toggle color theme",
+    "themeToLight": "Switch to light theme",
+    "themeToDark": "Switch to dark theme"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "brand": {
+    "name": "Aidar Bekzhan"
+  },
+  "nav": {
+    "about": "About",
+    "learning": "Projects",
+    "hobbies": "Goals & Hobby",
+    "contact": "Contact",
+    "menuToggle": "Toggle navigation menu"
+  },
+  "hero": {
+    "eyebrow": "KBTU SITE · AI-Driven Software Engineering",
+    "title": "Aidar Bekzhan",
+    "subtitle": "KBTU SITE student building my software engineering foundation — from my first backend role in the GymBooking System group project to future developer or analyst work in the banking sector.",
+    "pill1": "Backend · GymBooking",
+    "pill2": "Goal: Banking Dev / Analyst",
+    "pill3": "Volleyball",
+    "ctaContact": "Get in touch",
+    "ctaGithub": "GitHub",
+    "ctaLinkedin": "LinkedIn"
+  },
+  "about": {
+    "title": "About & Education",
+    "subtitle": "My academic path from school to KBTU SITE.",
+    "schoolTitle": "High School",
+    "schoolText": "Graduated from Baltabay Nurlybekov Secondary School, where I built the discipline and analytical mindset that led me into software engineering.",
+    "eduTitle": "KBTU · SITE",
+    "eduText": "Currently studying at the Kazakh-British Technical University (KBTU), School of Information Technology and Engineering (SITE), taking AI-Driven Software Engineering (Fall 2026)."
+  },
+  "learning": {
+    "title": "Projects & Coursework",
+    "subtitle": "Real team and study work — honest about my role and current stage.",
+    "card1Tag": "Group Project · Backend",
+    "card1Title": "GymBooking System",
+    "card1Text": "My first team software project. I worked mainly on the backend: server-side booking logic, data structure, and coordinating API behavior with teammates.",
+    "card2Tag": "Coursework",
+    "card2Title": "TSIS #01 Personal Website",
+    "card2Text": "A documented trilingual web project (KK/RU/EN) built with requirements, wireframes, UML diagrams, dark/light themes, and structured testing.",
+    "card3Tag": "Practice",
+    "card3Title": "se-practice on GitHub",
+    "card3Text": "Weekly version control and AI-driven engineering exercises on GitHub (@aidarbekzhan), learning how to review, test, and verify generated code."
+  },
+  "hobbies": {
+    "title": "Hobbies & Future Goals",
+    "subtitle": "Teamwork off the screen and my career direction after university.",
+    "volleyballTitle": "Volleyball",
+    "volleyballText": "Volleyball is my main hobby. Playing on a team sharpens communication, fast decision-making under pressure, and consistency — the same habits needed in group engineering work.",
+    "goalsTitle": "Career Goal: Banking Dev or Analyst",
+    "goalsText": "My goal is to graduate strongly from KBTU and join a banking or fintech company as a software developer or analyst, working on reliable systems and data-driven solutions."
+  },
+  "contact": {
+    "title": "Contact & Privacy",
+    "subtitle": "Simple, public ways to reach me without exposing unnecessary personal data.",
+    "directTitle": "Public Channels",
+    "emailLabel": "Email",
+    "copyEmail": "Copy",
+    "copiedEmail": "Email copied to clipboard.",
+    "copyManual": "Email: aidarbekzhan334@gmail.com",
+    "githubLabel": "GitHub",
+    "linkedinLabel": "LinkedIn",
+    "formTitle": "Send a Message",
+    "nameLabel": "Your Name",
+    "namePlaceholder": "Enter your name",
+    "emailInputLabel": "Your Email",
+    "emailPlaceholder": "name@example.com",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Write a short message...",
+    "submitButton": "Prepare Email"
+  },
+  "privacy": {
+    "title": "Privacy Statement",
+    "text": "This static site uses no cookies, no analytics trackers, and collects no server-side data. Private identifiers such as student ID, phone number, address, and academic records are intentionally excluded."
+  },
+  "validation": {
+    "nameRequired": "Please enter your name (at least 2 characters).",
+    "emailInvalid": "Please enter a valid email address.",
+    "messageShort": "Please write a message of at least 10 characters.",
+    "success": "Input looks good! Opening your default email client to send the message to aidarbekzhan334@gmail.com.",
+    "localeError": "Could not load the selected language file. Showing the currently available text."
+  },
+  "footer": {
+    "copy": "© 2026 Aidar Bekzhan · KBTU SITE"
+  }
+}
