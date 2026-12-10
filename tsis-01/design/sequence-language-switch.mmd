@@ -1,0 +1,30 @@
+sequenceDiagram
+    actor Visitor
+    participant UI as "HTML View (index.html)"
+    participant I18n as "LanguageController (app.js)"
+    participant Locale as "Locale JSON (lang/{kk,ru,en}.json)"
+    participant Form as "ContactFormValidator (app.js)"
+
+    Visitor->>UI: Opens site over HTTPS
+    UI->>I18n: initLanguage() (URL ?lang= / localStorage / default "en")
+    I18n->>Locale: fetch("./lang/" + code + ".json")
+    alt Locale JSON loaded
+        Locale-->>I18n: Translation dictionary
+        I18n->>UI: Set <html lang>, title, meta, [data-i18n] nodes
+    else Network or file:// error
+        Locale-->>I18n: Fetch error
+        I18n->>UI: Apply built-in fallback dictionary & show notice
+    end
+
+    Visitor->>UI: Clicks language button (KK / RU / EN)
+    UI->>I18n: switchLanguage(code) while preserving #hash section
+    I18n->>Locale: Load target dictionary
+    I18n->>UI: Re-render text, aria-labels, and active button state
+
+    Visitor->>UI: Submits contact form (name, email, message)
+    UI->>Form: validateContactForm()
+    alt Invalid fields
+        Form-->>UI: Show localized validation errors (no reload)
+    else Valid fields
+        Form-->>UI: Show localized confirmation & mailto action
+    end

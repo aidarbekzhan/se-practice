@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Aidar Bekzhan monogram emblem">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172033"/>
+      <stop offset="100%" stop-color="#0d1320"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="224" height="224" rx="36" fill="url(#bgGrad)" stroke="#2b3954" stroke-width="3"/>
+  <circle cx="120" cy="120" r="78" fill="none" stroke="url(#accentGrad)" stroke-width="2.5" stroke-dasharray="10 6" opacity="0.65"/>
+  <text x="120" y="138" text-anchor="middle" fill="#e6edf7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="68" font-weight="700" letter-spacing="4">AB</text>
+  <text x="120" y="174" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, Consolas, monospace" font-size="13" letter-spacing="2">KBTU · SITE</text>
+</svg>

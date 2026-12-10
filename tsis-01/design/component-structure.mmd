@@ -1,0 +1,53 @@
+classDiagram
+    class PersonalWebsiteApp {
+        +String currentLang
+        +String currentTheme
+        +init() void
+        +bindNavigation() void
+        +bindCopyEmail() void
+    }
+
+    class LanguageController {
+        +String[] supportedLangs
+        +Map~String, Object~ cache
+        +Number activeRequestId
+        +resolveInitialLang() String
+        +loadLocale(code) Promise~Object~
+        +applyTranslations(dict, code) void
+    }
+
+    class LocaleBundle {
+        +String code
+        +Object meta
+        +Object a11y
+        +Object theme
+        +Object hero
+        +Object about
+        +Object learning
+        +Object hobbies
+        +Object contact
+        +Object privacy
+        +Object validation
+    }
+
+    class ContactFormHandler {
+        +validateName(value) Boolean
+        +validateEmail(value) Boolean
+        +validateMessage(value) Boolean
+        +handleSubmit(event) void
+        +renderStatus(key, isError) void
+    }
+
+    class ThemeAndAccessibility {
+        +resolveInitialTheme() String
+        +applyTheme(theme) void
+        +setupScrollEffects() void
+        +handleBrokenAsset(img) void
+    }
+
+    PersonalWebsiteApp --> LanguageController : delegates i18n
+    PersonalWebsiteApp --> ContactFormHandler : binds form
+    PersonalWebsiteApp --> ThemeAndAccessibility : manages theme and UI
+    LanguageController --> LocaleBundle : loads kk / ru / en
+    ContactFormHandler --> LanguageController : reads localized messages
+    ThemeAndAccessibility --> LanguageController : updates theme labels
